@@ -15,10 +15,14 @@ PHRASES_PATH = os.getenv("PHRASES_PATH", "phrases.txt")
 BOT_TIMEZONE = os.getenv("BOT_TIMEZONE", "Europe/Moscow")
 SEND_HOUR = int(os.getenv("SEND_HOUR", "10"))
 SEND_MINUTE = int(os.getenv("SEND_MINUTE", "0"))
-IMAGE_WIDTH = int(os.getenv("IMAGE_WIDTH", "400"))
-IMAGE_HEIGHT = int(os.getenv("IMAGE_HEIGHT", "300"))
-IMAGE_PADDING = int(os.getenv("IMAGE_PADDING", "30"))
+ASPECT_RATIO_WIDTH = int(os.getenv("ASPECT_RATIO_WIDTH", "4"))
+ASPECT_RATIO_HEIGHT = int(os.getenv("ASPECT_RATIO_HEIGHT", "3"))
+IMAGE_WIDTH = int(os.getenv("IMAGE_WIDTH", "500"))
+IMAGE_HEIGHT = int(round(IMAGE_WIDTH * ASPECT_RATIO_HEIGHT / ASPECT_RATIO_WIDTH))
+IMAGE_PADDING = int(os.getenv("IMAGE_PADDING", "10"))
+IMAGE_TOP_PADDING = int(os.getenv("IMAGE_TOP_PADDING", "25"))
 FONT_PATH = os.getenv("FONT_PATH", "")
+LOCAL_SF_BOLD_PATH = "/Users/danuhaha/PycharmProjects/JLTBot/San Francisco Pro Display/SF-Pro-Display-Bold.otf"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -165,6 +169,7 @@ def candidate_font_paths() -> list[str]:
         paths.append(FONT_PATH)
     paths.extend(
         [
+            LOCAL_SF_BOLD_PATH,
             "/System/Library/Fonts/SFNSDisplay-Semibold.otf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
@@ -224,13 +229,13 @@ def render_phrase_image(index: int, phrase: str) -> Image.Image:
     draw = ImageDraw.Draw(img)
 
     max_width = IMAGE_WIDTH - (IMAGE_PADDING * 2)
-    max_height = IMAGE_HEIGHT - (IMAGE_PADDING * 2)
+    max_height = IMAGE_HEIGHT - IMAGE_TOP_PADDING - IMAGE_PADDING
     font, lines = fit_text(text, draw, max_width, max_height)
 
     line_bbox = draw.textbbox((0, 0), "Ay", font=font)
     line_height = line_bbox[3] - line_bbox[1]
     line_spacing = int(line_height * 0.25)
-    start_y = IMAGE_PADDING
+    start_y = IMAGE_TOP_PADDING
 
     for i, line in enumerate(lines):
         x = IMAGE_PADDING
