@@ -35,7 +35,6 @@ data/
 
 # Local env files
 .env
-deploy/JLTBot.service
 
 # Generated images (if you add any local export)
 *.png

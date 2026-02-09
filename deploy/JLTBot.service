@@ -1,0 +1,14 @@
+[Unit]
+Description=JLTBot Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/JLTBot
+ExecStart=/home/ubuntu/JLTBot/.venv/bin/python /home/ubuntu/JLTBot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
