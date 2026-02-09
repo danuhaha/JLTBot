@@ -43,7 +43,11 @@ IMAGE_HEIGHT = int(round(IMAGE_WIDTH * ASPECT_RATIO_HEIGHT / ASPECT_RATIO_WIDTH)
 IMAGE_PADDING = int(os.getenv("IMAGE_PADDING", "10"))
 IMAGE_TOP_PADDING = int(os.getenv("IMAGE_TOP_PADDING", "25"))
 FONT_PATH = os.getenv("FONT_PATH", "")
-LOCAL_SF_BOLD_PATH = "/Users/danuhaha/PycharmProjects/JLTBot/San Francisco Pro Display/SF-Pro-Display-Bold.otf"
+LOCAL_SF_BOLD_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "San Francisco Pro Display",
+    "SF-Pro-Display-Bold.otf",
+)
 
 logging.basicConfig(
     level=logging.INFO,
