@@ -1314,11 +1314,19 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text("All 1000 little things have been sent. Thanks for following along!")
         return
 
-    today = today_msk()
+    now = datetime.now(ZoneInfo(BOT_TIMEZONE))
+    today = now.date().isoformat()
     if user["last_sent_date"] == today:
         await update.message.reply_text(
             "You've already received today's little thing. Next one will arrive at 10:00 AM Moscow time."
-            #f"You've already received today's phrase. Next one will arrive at {next_send_time_text()}."
+        )
+        return
+
+    is_existing_user = user["next_index"] > 1
+    before_daily_send = (now.hour, now.minute) < (SEND_HOUR, SEND_MINUTE)
+    if is_existing_user and before_daily_send and user["last_sent_date"] is not None:
+        await update.message.reply_text(
+            "Today's little thing will arrive at 10:00 AM Moscow time."
         )
         return
 
